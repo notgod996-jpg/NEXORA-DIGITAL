@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexora Digital: websites for small businesses</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#05030f;color:#f4f2ff;font:17px/1.6 'Inter Tight',system-ui,sans-serif}
+main{position:fixed;inset:0;perspective:2000px;touch-action:pan-y}
+section{position:absolute;inset:0;overflow:hidden auto;visibility:hidden;transform-origin:left;display:flex;flex-direction:column;align-items:center;text-align:center;padding:104px 24px 112px;background:#05030f}
+section.on,section.turn{visibility:visible}.turn{z-index:2;box-shadow:24px 0 80px #000}
+section>*{position:relative;flex:none}
+section.on>*:not(.fx){animation:in 1s cubic-bezier(.2,.8,.2,1) both}section.on>:nth-child(n+3){animation-delay:.15s}section.on>:nth-child(n+5){animation-delay:.3s}
+@keyframes in{from{opacity:0;translate:0 32px;filter:blur(12px)}}
+h1{font-size:clamp(40px,11vw,150px);font-weight:500;letter-spacing:.5em;margin-right:-.5em;line-height:1.1}
+h2{font-size:clamp(34px,5.5vw,68px);font-weight:500;letter-spacing:-.03em;line-height:1.08;margin-bottom:16px}
+p{color:#a9a3cc;max-width:52ch}
+header{position:fixed;z-index:4;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:20px 5vw;letter-spacing:.2em;font-weight:600}
+.pill{border:0;border-radius:40px;padding:12px 28px;background:#fff;color:#120a3a;font:600 15px 'Inter Tight',sans-serif;cursor:pointer;transition:box-shadow .3s,scale .2s}
+.pill:hover{box-shadow:0 0 40px #8b6bff}.pill:active{scale:.96}
+.planet{position:absolute!important;width:150vmin;height:150vmin;left:50%;margin-left:-75vmin;top:-96vmin;border-radius:50%;background:#05030f;box-shadow:0 6px 12px #fff,0 16px 40px #8f7bff,0 40px 120px #4b2bff,inset 0 -40px 100px #3a1fd0;animation:breathe 5s ease-in-out infinite;pointer-events:none}
+@keyframes breathe{50%{translate:0 2vmin;filter:brightness(1.3)}}
+.hero{justify-content:flex-end;padding-bottom:18vh}.hero p{margin:24px auto}
+.moon{width:min(240px,48vw,28vh);aspect-ratio:1;border-radius:50%;margin:24px 0 88px;background:#070418;box-shadow:inset 22px 0 30px -14px #fff,inset 60px 0 60px -20px #8f5bff,-20px 0 90px #4b2bff;animation:orbit 7s ease-in-out infinite}
+@keyframes orbit{50%{rotate:25deg;translate:0 -14px}}
+.phone{width:240px;height:400px;margin-top:32px;border:1px solid #ffffff40;border-radius:36px;padding:24px;text-align:left;background:linear-gradient(#0b0724 45%,#3318c9 85%,#b9a8ff);box-shadow:0 40px 100px #4b2bff66;transform:perspective(900px) rotateY(-14deg) rotateX(6deg)}
+.phone b{display:block;font-size:30px;line-height:1.15;margin:32px 0 20px;font-weight:500}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:32px;width:100%;max-width:960px}
+.tile{flex:1 1 240px;padding:28px;border-radius:24px;text-align:left;border:1px solid #ffffff1c;background:linear-gradient(#ffffff0d,#4b2bff22);transition:translate .3s,border-color .3s}
+.tile:hover{translate:0 -6px;border-color:#a996ff}
+.tile b{display:block;font-size:24px;font-weight:500;margin-bottom:8px;color:#fff}
+canvas{width:min(420px,88vw);aspect-ratio:1;flex:none}
+form{display:grid;gap:12px;width:min(440px,100%);margin-top:28px}
+input,textarea{padding:14px 20px;border-radius:16px;border:1px solid #ffffff26;background:#0e0a26;color:#fff;font:inherit}
+nav{position:fixed;z-index:4;bottom:24px;left:50%;translate:-50% 0;display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:40px;background:#0b0822ee;box-shadow:0 8px 32px #000}
+nav button{height:10px;width:10px;border:0;border-radius:8px;background:#ffffff40;cursor:pointer;transition:width .4s}
+nav button.on{width:36px;background:#fff}
+nav .arr{width:44px;height:44px;border-radius:50%;background:#ffffff14;color:#fff;font-size:20px}
+
+h1 i{font-style:normal;display:inline-block;animation:letter 1.4s cubic-bezier(.2,.8,.2,1) both,glow 4s ease-in-out infinite}
+@keyframes letter{from{opacity:0;translate:0 60px;filter:blur(18px);rotate:12deg}}
+@keyframes glow{50%{text-shadow:0 0 32px #a996ff}}
+.sky{position:fixed;inset:0;z-index:1;pointer-events:none}
+.sky i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.1;scale:2}}
+.sky b{position:absolute;top:12%;left:-200px;width:180px;height:2px;background:linear-gradient(90deg,transparent,#cfc4ff);rotate:20deg;animation:comet 7s linear infinite}
+@keyframes comet{30%,100%{translate:140vw 50vw}}
+.planet::after{content:"";position:absolute;inset:-2px;border-radius:50%;background:conic-gradient(transparent 38%,#fff 50%,transparent 62%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 0);mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 0);animation:sweep 6s ease-in-out infinite}
+@keyframes sweep{0%,100%{rotate:-40deg}50%{rotate:40deg}}
+.moon{position:relative}
+.moon::before,.moon::after{content:"";position:absolute;inset:-14%;border:1px solid #a996ff55;border-top-color:#fff;border-radius:50%;animation:spin 6s linear infinite}
+.moon::after{inset:-28%;border-top-color:#8f5bff;animation-duration:11s;animation-direction:reverse}
+@keyframes spin{to{rotate:360deg}}
+section.on .phone{animation:in 1s both,float 5s 1s ease-in-out infinite}
+@keyframes float{50%{transform:perspective(900px) rotateY(14deg) rotateX(-4deg) translateY(-14px)}}
+.phone .pill{display:inline-block;animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 #fffa}100%{box-shadow:0 0 0 18px #fff0}}
+section.on .tile{animation:tile .9s cubic-bezier(.2,.8,.2,1) both}section.on .tile:nth-child(2){animation-delay:.2s}section.on .tile:nth-child(3){animation-delay:.4s}
+@keyframes tile{from{opacity:0;transform:perspective(700px) rotateX(-70deg) translateY(50px)}}
+.pill{background:linear-gradient(110deg,#fff 40%,#c9bbff 50%,#fff 60%);background-size:250% 100%;animation:shine 3s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<header><span>NEXORA</span><button class="pill" data-go="5">Start a project</button></header>
+<main>
+<section class="hero"><div class="planet fx"></div><h1 aria-label="NEXORA"><i style="animation-delay:0.20s,2.00s">N</i><i style="animation-delay:0.32s,2.25s">E</i><i style="animation-delay:0.44s,2.50s">X</i><i style="animation-delay:0.56s,2.75s">O</i><i style="animation-delay:0.68s,3.00s">R</i><i style="animation-delay:0.80s,3.25s">A</i></h1><p>Websites that simply work, for small businesses.</p><button class="pill" data-go="1">Explore</button></section>
+<section><h2>Fast. Clear. Yours.</h2><p>Designed for the phone your customer is holding.</p><div class="phone"><small>Sample screen</small><b id="type">Table for two, tonight?</b><span class="pill">Request table</span></div></section>
+<section><div class="moon"></div><h2>What we make</h2><div class="row"><div class="tile"><b>Websites</b><p>Your services and contact details, easy to find.</p></div><div class="tile"><b>Redesigns</b><p>Your old site, rebuilt for phones.</p></div><div class="tile"><b>Creatives</b><p>Social posts that match your brand.</p></div></div></section>
+<section><canvas id="globe" width="840" height="840" aria-label="Rotating dotted globe"></canvas><h2>Built remotely, for anywhere</h2><p>Email and chat. No video call needed.</p><div class="row"><div class="tile"><b>$75</b><p>One-page website, starting price</p></div><div class="tile"><b>$100</b><p>Redesign, starting price</p></div><div class="tile"><b>$15</b><p>Social design pack, starting price</p></div></div></section>
+<section><div class="planet fx"></div><h2 style="margin-top:38vh">From idea to live</h2><div class="row"><div class="tile"><b>1. Talk</b><p>Tell us about your business.</p></div><div class="tile"><b>2. Agree</b><p>Scope, price and date in writing.</p></div><div class="tile"><b>3. Launch</b><p>Review the draft, then go live.</p></div></div></section>
+<section><div class="moon"></div><h2>Ready for a website that works?</h2><form><input id="n" placeholder="Your name" aria-label="Your name" required><textarea id="m" rows="3" placeholder="About your business" aria-label="About your business" required></textarea><button class="pill">Open email draft</button><p id="s" role="status"></p></form></section>
+</main>
+<nav><button class="arr" data-step="-1" aria-label="Previous page">‹</button><span id="dots" style="display:contents"></span><button class="arr" data-step="1" aria-label="Next page">›</button></nav>
+<script>
+const EMAIL="yourbusiness@example.com"; // apna business email yahan likho
+const $=i=>document.getElementById(i),S=[...document.querySelectorAll('section')];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=0,busy=false;
+S.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Page '+(i+1));b.onclick=()=>go(i);$('dots').append(b)});
+function mark(){S.forEach((s,i)=>s.classList.toggle('on',i===cur));[...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i===cur))}
+function go(n){if(busy||n===cur||n<0||n>=S.length)return;const f=n>cur,page=S[f?cur:n];busy=true;cur=n;S[n].scrollTop=0;page.classList.add('turn');mark();
+ const k=[{transform:'rotateY(0)',filter:'brightness(1)'},{transform:'rotateY(-100deg)',filter:'brightness(.4)'}];
+ page.animate(f?k:k.reverse(),{duration:calm?1:900,easing:'cubic-bezier(.6,0,.2,1)'}).onfinish=()=>{page.classList.remove('turn');busy=false}}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>go(cur+ +b.dataset.step));
+let x=null,y;
+addEventListener('pointerdown',e=>{x=e.target.closest('input,textarea,button')?null:e.clientX;y=e.clientY});
+addEventListener('pointerup',e=>{if(x===null)return;const d=e.clientX-x;if(Math.abs(d)>60&&Math.abs(d)>Math.abs(e.clientY-y))go(cur+(d<0?1:-1));x=null});
+addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+document.querySelector('form').onsubmit=e=>{e.preventDefault();location.href=`mailto:${EMAIL}?subject=Website enquiry&body=${encodeURIComponent('Name: '+$('n').value+'\n\n'+$('m').value)}`;$('s').textContent='Press send in your email app, or write to '+EMAIL};
+const g=$('globe').getContext('2d');let t=0;
+const pts=Array.from({length:1400},(_,i)=>{const h=1-2*(i+.5)/1400,r=Math.sqrt(1-h*h),a=i*2.39996;return[r*Math.cos(a),h,r*Math.sin(a)]});
+(function draw(){if(cur===3||!t){g.clearRect(0,0,840,840);for(const[px,py,pz]of pts){const X=px*Math.cos(t)-pz*Math.sin(t),Z=px*Math.sin(t)+pz*Math.cos(t);g.fillStyle=`rgba(${130+Z*80},${100+Z*80},255,${.15+(Z+1)*.4})`;g.beginPath();g.arc(420+X*380,420+py*380,1.5+(Z+1)*1.6,0,7);g.fill()}}if(!calm)t+=.004;requestAnimationFrame(draw)})();
+mark();
+const sky=document.createElement('div');sky.className='sky';sky.innerHTML='<b></b>'+Array.from({length:50},()=>`<i style="left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;opacity:.6"></i>`).join('');document.body.append(sky);
+const lines=['Table for two, tonight?','Leak? Book a visit.','Join a class today.'];let li=0,ci=0,d=1;
+if(!calm)(function type(){const w=lines[li];ci+=d;$('type').textContent=w.slice(0,ci)||'\u00a0';let w8=70;if(ci===w.length){d=-1;w8=1600}else if(!ci){d=1;li=(li+1)%3}setTimeout(type,w8)})();
+</script>
+</body>
+</html>
